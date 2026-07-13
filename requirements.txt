@@ -1,0 +1,13 @@
+# requirements.txt — CỐ Ý pin phiên bản CŨ có CVE đã biết để test SCA scanner
+# KHÔNG dùng các phiên bản này cho dự án thật.
+
+Flask==0.12.2          # CVE-2018-1000656 (DoS qua JSON không giới hạn kích thước)
+Jinja2==2.10            # CVE-2019-10906 / SSTI class issues khi render template từ input người dùng
+PyYAML==5.1              # CVE-2020-1747 / CVE-2020-14343 - yaml.load() không an toàn (arbitrary code execution)
+requests==2.19.1         # CVE-2018-18074 - lộ Authorization header khi redirect sang domain khác
+Werkzeug==0.14.1         # CVE-2019-14806 / liên quan Flask debug console
+Pillow==6.2.0            # CVE-2020-11538 / CVE-2020-5313 - nhiều lỗi xử lý ảnh dẫn tới DoS/RCE
+lxml==4.2.5              # XXE nếu không cấu hình đúng (kèm CVE-2021-43818 liên quan)
+pycrypto==2.6.1          # CVE-2013-7459 - dự án đã ngừng phát triển (deprecated), còn nhiều lỗ hổng chưa vá
+urllib3==1.24.1          # CVE-2019-11324 - không verify certificate đúng cách trong 1 số trường hợp
+itsdangerous==0.24       # phiên bản cũ đi kèm Flask 0.12.x
