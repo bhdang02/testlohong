@@ -42,6 +42,7 @@ python app.py
 |---|---|---|
 | SQL Injection | `GET /api/user?username=` | A03:2021 |
 | Command Injection | `GET /api/ping?host=` | A03:2021 |
+| Code Injection via `eval()` | `GET /api/eval?expr=` | A03:2021 |
 | **SSTI (Server-Side Template Injection)** | `GET /api/greet?name=` | CWE-1336 / A03:2021 |
 | Insecure Deserialization (`pickle.loads`) | `POST /api/preferences` | A08:2021 |
 | Insecure YAML load (`yaml.load` không SafeLoader) | `POST /api/config` | A08:2021 |

@@ -79,6 +79,20 @@ def greet():
 
 
 # ---------------------------------------------------------------------------
+# [OWASP-A03:2021 Injection] - Code Injection (eval)
+# ---------------------------------------------------------------------------
+@app.route("/api/eval")
+def eval_route():
+    expr = request.args.get("expr", "1+1")
+    try:
+        # VULNERABLE: eval() trên input người dùng cho phép thực thi code Python bất kỳ
+        result = eval(expr, {"__builtins__": __import__("builtins")})
+        return jsonify({"result": result})
+    except Exception as e:
+        return jsonify({"error": str(e)}), 400
+
+
+# ---------------------------------------------------------------------------
 # [OWASP-A08:2021 Software and Data Integrity Failures] - Insecure Deserialization
 # pickle.loads() trên dữ liệu không tin cậy cho phép thực thi mã tuỳ ý (RCE)
 # ---------------------------------------------------------------------------
